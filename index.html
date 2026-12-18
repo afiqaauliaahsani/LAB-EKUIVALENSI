@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab Ekuivalensi Prof. Math</title>
+    <style>
+      :root {
+        --bg: #0b0b0f;
+        --panel: #15151c;
+        --panel-2: #1d1d27;
+        --line: #2c2c3a;
+        --text: #f1f1f5;
+        --muted: #9a9aab;
+        --amber: #f59e0b;
+        --amber-2: #fbbf24;
+        --blue: #60a5fa;
+        --green: #34d399;
+        --red: #f87171;
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: linear-gradient(to bottom right, #0a0a0a, #171717);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        min-height: 100vh;
+        padding: 16px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button, input, textarea { font: inherit; }
+      .wrap { max-width: 1100px; margin: 0 auto; }
+
+      /* Header */
+      header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+      .brand h1 { margin: 0; font-size: 1.15rem; letter-spacing: .04em; text-transform: uppercase; }
+      .brand p { margin: 2px 0 0; color: var(--muted); font-size: .8rem; }
+      .levels { display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--line); padding: 4px; border-radius: 14px; flex-wrap: wrap; }
+      .levels button {
+        border: 0; background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 10px;
+        font-weight: 700; font-size: .78rem; cursor: pointer;
+      }
+      .levels button[aria-pressed="true"] { background: var(--amber); color: #111; }
+      .progress { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+      .dot { width: 22px; height: 6px; border-radius: 99px; background: var(--line); }
+      .dot.done { background: var(--amber-2); }
+      .dot.current { outline: 2px solid var(--amber); outline-offset: 2px; }
+      #progress-text { font-size: .72rem; color: var(--muted); margin-left: 6px; text-transform: uppercase; letter-spacing: .08em; }
+
+      /* Layout */
+      .layout { display: grid; gap: 16px; grid-template-columns: 1fr; }
+      @media (min-width: 900px) {
+        .layout { grid-template-columns: 260px 1fr 260px; align-items: start; }
+        .log-card { grid-column: 1; grid-row: 2; }
+        .center { grid-column: 2; grid-row: 1 / span 2; }
+        .controls { grid-column: 3; grid-row: 1 / span 2; }
+        .story-card { grid-column: 1; grid-row: 1; }
+      }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+      .card h2 { margin: 0 0 10px; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--amber); }
+
+      /* Story */
+      #story { min-height: 90px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.6; font-style: italic; }
+      .btn {
+        border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+        padding: 10px 12px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: .85rem;
+      }
+      .btn:hover { border-color: var(--amber); }
+      .btn:disabled { opacity: .4; cursor: not-allowed; }
+      .btn.primary { background: var(--amber); color: #111; border-color: var(--amber); }
+      .btn.block { width: 100%; margin-top: 10px; }
+
+      /* Equation */
+      .equation {
+        display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+        font-family: ui-monospace, Consolas, monospace; font-size: clamp(1rem, 3vw, 1.5rem); font-weight: 700;
+        background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px;
+      }
+      .eq-left { color: var(--blue); }
+      .eq-right { color: var(--amber-2); }
+      #balance { font-size: 1.8rem; }
+      #balance.ok { color: var(--green); }
+      #balance.bad { color: var(--red); }
+
+      /* Scale */
+      .scale { position: relative; height: 260px; margin: 16px 0 8px; --tilt: 0deg; }
+      .pole { position: absolute; left: 50%; top: 20px; width: 10px; height: 200px; transform: translateX(-50%); background: linear-gradient(90deg, #6b7280, #e5e7eb, #6b7280); border-radius: 6px; }
+      .base { position: absolute; left: 50%; bottom: 0; width: 140px; height: 18px; transform: translateX(-50%); background: #4b5563; border-radius: 10px; }
+      .beam {
+        position: absolute; left: 6%; right: 6%; top: 20px; height: 12px; border-radius: 99px;
+        background: linear-gradient(90deg, #6b7280, #d1d5db, #6b7280);
+        transform: rotate(var(--tilt)); transform-origin: 50% 50%; transition: transform .8s ease;
+      }
+      .pan {
+        position: absolute; top: 14px; width: 38%; min-height: 110px; padding: 10px 8px;
+        background: var(--panel-2); border: 2px solid var(--line); border-radius: 0 0 60px 60px;
+        display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px;
+        transform: rotate(calc(var(--tilt) * -1)); transition: transform .8s ease;
+      }
+      .pan.left { left: 0; border-top: 4px solid var(--blue); }
+      .pan.right { right: 0; border-top: 4px solid var(--amber); }
+      .pan-title { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+      .items { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; font-size: 1.4rem; min-height: 28px; }
+      .chip { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; font-size: .75rem; font-family: ui-monospace, Consolas, monospace; }
+      .weights { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+      .weight { background: #78350f; color: #fde68a; border-radius: 6px; padding: 3px 7px; font-size: .75rem; font-weight: 700; }
+
+      #hint { text-align: center; padding: 10px 14px; border-radius: 14px; background: var(--panel-2); border: 1px dashed var(--line); font-size: .92rem; line-height: 1.5; min-height: 52px; display: flex; align-items: center; justify-content: center; }
+      #win { display: none; margin-top: 12px; text-align: center; background: rgba(52, 211, 153, .12); border: 1px solid var(--green); border-radius: 14px; padding: 14px; }
+      #win.show { display: block; }
+      #win strong { font-size: 1.1rem; }
+
+      /* Controls */
+      .group { margin-bottom: 14px; }
+      .group h3 { margin: 0 0 6px; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+      .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--panel-2); padding: 4px; border-radius: 12px; }
+      .seg.two { grid-template-columns: repeat(2, 1fr); }
+      .seg button { border: 0; background: transparent; color: var(--muted); padding: 8px 4px; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: .82rem; }
+      .seg button[aria-pressed="true"] { background: var(--amber); color: #111; }
+      #num { width: 100%; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); text-align: center; font-size: 1.1rem; font-family: ui-monospace, Consolas, monospace; }
+      #num:focus { outline: 2px solid var(--amber); }
+      .ops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .ops button {
+        height: 52px; border: 0; border-radius: 14px; color: #fff; font-size: 1.5rem; font-weight: 800; cursor: pointer;
+      }
+      .ops button:disabled { opacity: .35; cursor: not-allowed; }
+      .op-add { background: #059669; }
+      .op-sub { background: #dc2626; }
+      .op-mul { background: #7c3aed; }
+      .op-div { background: #2563eb; }
+      .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+      /* Log */
+      #log { max-height: 420px; overflow-y: auto; display: grid; gap: 8px; font-size: .82rem; }
+      .step { border-left: 3px solid var(--amber); background: var(--panel-2); border-radius: 10px; padding: 8px 10px; }
+      .step.bad { border-left-color: var(--red); }
+      .step small { color: var(--muted); display: block; margin-bottom: 4px; }
+      .step code { font-family: ui-monospace, Consolas, monospace; font-size: .78rem; }
+      .empty { color: var(--muted); text-align: center; padding: 16px 0; font-style: italic; }
+
+      /* Modal */
+      .modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+      .modal.show { display: flex; }
+      .modal-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; width: min(460px, 100%); max-height: 92vh; overflow-y: auto; }
+      .modal-box h2 { margin: 0 0 12px; font-size: .95rem; color: var(--amber); text-transform: uppercase; }
+      .field { display: grid; gap: 4px; margin-bottom: 10px; }
+      .field label { font-size: .78rem; color: var(--muted); }
+      .field input, .field textarea { border: 1px solid var(--line); background: var(--panel-2); color: var(--text); border-radius: 10px; padding: 8px 10px; }
+      .field textarea { min-height: 70px; resize: vertical; }
+      .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .hint-small { font-size: .75rem; color: var(--muted); margin: 4px 0 0; }
+      #teacher-error { color: var(--red); font-size: .82rem; min-height: 18px; }
+      .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <h1>Lab Ekuivalensi</h1>
+          <p>Timbangan seimbang: setiap operasi harus dilakukan di kedua sisi</p>
+          <div class="progress">
+            <span id="dots" style="display:flex;gap:6px"></span>
+            <span id="progress-text"></span>
+          </div>
+        </div>
+        <nav class="levels" role="group" aria-label="Pilih fase">
+          <button data-level="1" aria-pressed="true">Fase 1</button>
+          <button data-level="2" aria-pressed="false">Fase 2</button>
+          <button data-level="3" aria-pressed="false">Fase 3</button>
+          <button data-level="4" aria-pressed="false">Fase Guru</button>
+        </nav>
+      </header>
+
+      <main class="layout">
+        <section class="card story-card">
+          <h2>Teka-teki soal</h2>
+          <div id="story"></div>
+          <button id="new-task" class="btn block">Soal baru (lewati)</button>
+        </section>
+
+        <section class="card center">
+          <div class="equation" aria-live="polite">
+            <span id="eq-left" class="eq-left"></span>
+            <span id="balance">≠</span>
+            <span id="eq-right" class="eq-right"></span>
+          </div>
+
+          <div class="scale" id="scale">
+            <div class="pole"></div>
+            <div class="base"></div>
+            <div class="beam" id="beam">
+              <div class="pan left">
+                <div class="pan-title">Kiri</div>
+                <div class="items" id="items-left"></div>
+                <div class="weights" id="weights-left"></div>
+              </div>
+              <div class="pan right">
+                <div class="pan-title">Kanan</div>
+                <div class="items" id="items-right"></div>
+                <div class="weights" id="weights-right"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="hint"></div>
+
+          <div id="win">
+            <strong id="win-text"></strong>
+            <p class="hint-small" style="margin:6px 0 10px" id="win-sub"></p>
+            <button id="win-next" class="btn primary">Soal berikutnya</button>
+          </div>
+        </section>
+
+        <section class="card controls">
+          <div class="group">
+            <h3>Ruas yang dioperasikan</h3>
+            <div class="seg" role="group">
+              <button data-side="left" aria-pressed="false">Kiri</button>
+              <button data-side="both" aria-pressed="true">Kedua</button>
+              <button data-side="right" aria-pressed="false">Kanan</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Jenis operasi</h3>
+            <div class="seg two" role="group">
+              <button data-kind="const" aria-pressed="true">Angka</button>
+              <button data-kind="var" aria-pressed="false" id="kind-var">Benda</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Nilai</h3>
+            <input id="num" type="number" step="any" inputmode="decimal" placeholder="isi angka" />
+          </div>
+
+          <div class="ops">
+            <button class="op-add" data-op="add" title="Tambah">+</button>
+            <button class="op-sub" data-op="sub" title="Kurang">−</button>
+            <button class="op-mul" data-op="mul" title="Kali">×</button>
+            <button class="op-div" data-op="div" title="Bagi">÷</button>
+          </div>
+
+          <div class="row2">
+            <button id="undo" class="btn" disabled>Undo</button>
+            <button id="reset" class="btn">Reset soal</button>
+          </div>
+        </section>
+
+        <section class="card log-card">
+          <h2>Log langkah</h2>
+          <div id="log"><p class="empty">Langkah akan tercatat di sini.</p></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="teacher" class="modal" role="dialog" aria-modal="true" aria-labelledby="teacher-title">
+      <div class="modal-box">
+        <h2 id="teacher-title">Buat soal sendiri (Fase Guru)</h2>
+        <div class="field">
+          <label for="t-label">Nama benda (kosongkan untuk pakai huruf x)</label>
+          <input id="t-label" placeholder="contoh: semangka" />
+        </div>
+        <div class="field">
+          <label for="t-unit">Satuan (opsional)</label>
+          <input id="t-unit" placeholder="contoh: kg" />
+        </div>
+        <div class="grid4">
+          <div class="field"><label for="t-lx">Jumlah benda di kiri</label><input id="t-lx" type="number" step="any" value="1" /></div>
+          <div class="field"><label for="t-lc">Nilai konstan di kiri</label><input id="t-lc" type="number" step="any" value="6" /></div>
+          <div class="field"><label for="t-rx">Jumlah benda di kanan</label><input id="t-rx" type="number" step="any" value="0" /></div>
+          <div class="field"><label for="t-rc">Nilai konstan di kanan</label><input id="t-rc" type="number" step="any" value="15" /></div>
+        </div>
+        <div class="field">
+          <label for="t-story">Cerita soal (opsional)</label>
+          <textarea id="t-story" placeholder="kosongkan untuk memakai persamaan otomatis"></textarea>
+        </div>
+        <p class="hint-small">Syarat: jumlah benda kiri dan kanan harus berbeda, supaya ada satu nilai yang menyelesaikan soal.</p>
+        <div id="teacher-error"></div>
+        <div class="modal-actions">
+          <button id="t-cancel" class="btn">Batal</button>
+          <button id="t-start" class="btn primary">Mulai soal</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ---------- Data ----------
+      const FRUITS = [
+        ["🍎", "apel"], ["🍊", "jeruk"], ["🍋", "lemon"], ["🍉", "semangka"],
+        ["🍈", "melon"], ["🍍", "nanas"], ["🥥", "kelapa"], ["🥝", "kiwi"],
+      ];
+      const EPS = 1e-9;
+      const $ = (id) => document.getElementById(id);
+      const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+      const near = (a, b) => Math.abs(a - b) < EPS;
+
+      // ---------- State ----------
+      const S = {
+        level: 1,
+        index: 0,          // soal ke berapa dalam fase (0-4)
+        done: 0,           // soal yang sudah selesai dalam fase
+        task: null,        // soal aktif
+        lx: 0, lc: 0, rx: 0, rc: 0,   // kondisi timbangan sekarang
+        side: "both",
+        kind: "const",
+        history: [],
+        log: [],
+        counted: false,    // soal aktif sudah dihitung selesai?
+        teacherTask: null,
+      };
+
+      // ---------- Format ----------
+      function fmt(n) {
+        const r = Math.round(n * 100) / 100;
+        return r.toLocaleString("id-ID", { maximumFractionDigits: 2 });
+      }
+
+      // Ekspresi satu ruas, misal "2 semangka + 6 kg" atau "2x + 3"
+      function side(x, c, task) {
+        const abstrak = task.type === "abstrak";
+        const label = task.label;
+        const unit = task.unit;
+        const parts = [];
+        if (!near(x, 0)) {
+          const ax = Math.abs(x);
+          let t;
+          if (abstrak) t = near(ax, 1) ? "x" : `${fmt(ax)}x`;
+          else t = near(ax, 1) ? `1 ${label}` : `${fmt(ax)} ${label}`;
+          parts.push({ neg: x < 0, text: t });
+        }
+        if (!near(c, 0)) {
+          const ac = Math.abs(c);
+          const t = abstrak || !unit ? fmt(ac) : `${fmt(ac)} ${unit}`;
+          parts.push({ neg: c < 0, text: t });
+        }
+        if (parts.length === 0) return "0";
+        return parts.map((p, i) => {
+          if (i === 0) return (p.neg ? "−" : "") + p.text;
+          return (p.neg ? " − " : " + ") + p.text;
+        }).join("");
+      }
+
+      function describeOp(op, v) {
+        const names = { add: "ditambah", sub: "dikurangi", mul: "dikali", div: "dibagi" };
+        const t = S.task;
+        const obj = S.kind === "var" ? (t.type === "abstrak" ? "x" : t.label) : (t.unit || "");
+        return `${names[op]} ${fmt(v)}${S.kind === "var" ? " " + obj : (t.unit ? " " + t.unit : "")}`;
+      }
+
+      // ---------- Tugas ----------
+      function makeTask(level) {
+        if (level === 1) {
+          const [emoji, label] = FRUITS[rnd(0, FRUITS.length - 1)];
+          const sol = rnd(1, 9);
+          const lc = rnd(1, 10);
+          return {
+            type: "konkret", emoji, label, unit: "kg", sol,
+            lx: 1, lc, rx: 0, rc: sol + lc,
+            story: `Pedagang menimbang sebuah ${label} + ${lc} kg = ${sol + lc} kg. Berapa berat satu ${label}?`,
+          };
+        }
+        if (level === 2) {
+          const sol = rnd(2, 7);
+          const lx = rnd(2, 4);
+          const lc = rnd(1, 8);
+          return {
+            type: "ikonik", emoji: "📦", label: "kotak", unit: "bola", sol,
+            lx, lc, rx: 0, rc: lx * sol + lc,
+            story: `${lx} kotak + ${lc} bola = ${lx * sol + lc} bola. Berapa bola untuk satu kotak?`,
+          };
+        }
+        if (level === 3) {
+          const sol = rnd(2, 6);
+          const rx = rnd(1, 2);
+          const lx = rx + rnd(1, 2);
+          const lc = rnd(1, 6);
+          const rc = sol * (lx - rx) + lc;
+          return {
+            type: "abstrak", emoji: "x", label: "x", unit: "", sol,
+            lx, lc, rx, rc,
+            story: `${lx}x + ${lc} = ${rx}x + ${rc}. Berapakah nilai x?`,
+          };
+        }
+        return S.teacherTask;
+      }
+
+      function startTask(task) {
+        S.task = task;
+        S.lx = task.lx; S.lc = task.lc; S.rx = task.rx; S.rc = task.rc;
+        S.history = [];
+        S.log = [];
+        S.counted = false;
+        S.side = "both";
+        S.kind = "const";
+        $("num").value = "";
+        setPressed("[data-side]", "side", "both");
+        setPressed("[data-kind]", "kind", "const");
+        $("kind-var").textContent = task.type === "abstrak" ? "x" : (task.label === "x" ? "Benda" : task.label.charAt(0).toUpperCase() + task.label.slice(1));
+        render();
+      }
+
+      function setPressed(selector, attr, value) {
+        document.querySelectorAll(selector).forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset[attr] === value));
+        });
+      }
+
+      // ---------- Status ----------
+      function totals() {
+        const t = S.task;
+        return {
+          L: S.lx * t.sol + S.lc,
+          R: S.rx * t.sol + S.rc,
+        };
+      }
+      function isBalanced() {
+        const { L, R } = totals();
+        return near(L, R);
+      }
+      function isSolved() {
+        return near(S.lx, 1) && near(S.lc, 0) && near(S.rx, 0) && isBalanced();
+      }
+
+      // ---------- Operasi ----------
+      function apply(op) {
+        const raw = $("num").value;
+        const v = parseFloat(raw);
+        if (raw === "" || isNaN(v)) {
+          flash("Isi nilai dulu di kolom Nilai.");
+          return;
+        }
+        if (op === "div" && near(v, 0)) {
+          flash("Tidak boleh membagi dengan nol.");
+          return;
+        }
+
+        const before = { lx: S.lx, lc: S.lc, rx: S.rx, rc: S.rc, log: S.log.slice(), counted: S.counted };
+        const eqBefore = [side(S.lx, S.lc, S.task), side(S.rx, S.rc, S.task)];
+
+        const f = (x, c) => {
+          if (S.kind === "const") {
+            if (op === "add") return [x, c + v];
+            if (op === "sub") return [x, c - v];
+            if (op === "mul") return [x * v, c * v];
+            return [x / v, c / v];
+          }
+          if (op === "add") return [x + v, c];
+          if (op === "sub") return [x - v, c];
+          if (op === "mul") return [x * v, c];
+          return [x / v, c];
+        };
+
+        const hitL = S.side === "both" || S.side === "left";
+        const hitR = S.side === "both" || S.side === "right";
+        if (hitL) [S.lx, S.lc] = f(S.lx, S.lc);
+        if (hitR) [S.rx, S.rc] = f(S.rx, S.rc);
+
+        S.history.push(before);
+        if (S.history.length > 40) S.history.shift();
+
+        const sideText = S.side === "both" ? "Kedua sisi" : S.side === "left" ? "Sisi kiri saja" : "Sisi kanan saja";
+        const ok = isBalanced();
+        S.log.unshift({
+          text: `${sideText} ${describeOp(op, v)}`,
+          eqBefore,
+          eqAfter: [side(S.lx, S.lc, S.task), side(S.rx, S.rc, S.task)],
+          bad: !ok,
+        });
+        $("num").value = "";
+        render();
+      }
+
+      function undo() {
+        const prev = S.history.pop();
+        if (!prev) return;
+        S.lx = prev.lx; S.lc = prev.lc; S.rx = prev.rx; S.rc = prev.rc;
+        S.log = prev.log;
+        S.counted = prev.counted;
+        render();
+      }
+
+      function reset() {
+        startTask(S.task);
+      }
+
+      // ---------- Tampilan ----------
+      function flash(msg) {
+        const h = $("hint");
+        h.textContent = msg;
+        h.style.color = "var(--red)";
+        setTimeout(() => { h.style.color = ""; }, 1200);
+      }
+
+      function renderPan(side, x, c, task) {
+        const itemsEl = $("items-" + side);
+        const weightsEl = $("weights-" + side);
+        itemsEl.innerHTML = "";
+        weightsEl.innerHTML = "";
+        const integer = Number.isInteger(x) && x >= 0 && x <= 8;
+        if (task.type !== "abstrak" && integer && x > 0) {
+          for (let i = 0; i < x; i++) {
+            const s = document.createElement("span");
+            s.textContent = task.emoji;
+            itemsEl.appendChild(s);
+          }
+        } else if (!near(x, 0)) {
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = `${fmt(x)} ${task.type === "abstrak" ? "x" : task.label}`;
+          itemsEl.appendChild(chip);
+        }
+        if (!near(c, 0)) {
+          const w = document.createElement("span");
+          w.className = "weight";
+          w.textContent = `${c < 0 ? "−" : ""}${fmt(Math.abs(c))}${task.unit ? " " + task.unit : ""}`;
+          weightsEl.appendChild(w);
+        }
+        if (itemsEl.childElementCount === 0 && weightsEl.childElementCount === 0) {
+          const z = document.createElement("span");
+          z.className = "chip";
+          z.textContent = "kosong";
+          itemsEl.appendChild(z);
+        }
+      }
+
+      function render() {
+        const t = S.task;
+        $("story").textContent = t.story;
+        $("eq-left").textContent = side(S.lx, S.lc, t);
+        $("eq-right").textContent = side(S.rx, S.rc, t);
+
+        const balanced = isBalanced();
+        const bal = $("balance");
+        bal.textContent = balanced ? "=" : "≠";
+        bal.className = balanced ? "ok" : "bad";
+
+        const { L, R } = totals();
+        const diff = L - R;
+        const tilt = near(diff, 0) ? 0 : diff > 0 ? -10 : 10;
+        $("scale").style.setProperty("--tilt", tilt + "deg");
+
+        renderPan("left", S.lx, S.lc, t);
+        renderPan("right", S.rx, S.rc, t);
+
+        // Hint
+        let hint;
+        if (!balanced) {
+          hint = "Timbangan miring. Operasi harus dilakukan di kedua sisi agar tetap seimbang.";
+        } else if (isSolved()) {
+          hint = "Timbangan seimbang dan x sudah sendiri di satu sisi.";
+        } else if (near(S.lx, 1) && near(S.rx, 0)) {
+          hint = "Seimbang. Hilangkan konstanta di sisi kiri dengan operasi kebalikannya, lalu lakukan di sisi kanan juga.";
+        } else {
+          hint = "Seimbang. Kumpulkan semua benda di satu sisi dan angka di sisi lain.";
+        }
+        $("hint").textContent = hint;
+        $("hint").style.color = "";
+
+        // Progress
+        const dots = $("dots");
+        dots.innerHTML = "";
+        for (let i = 0; i < 5; i++) {
+          const d = document.createElement("span");
+          d.className = "dot" + (i < S.done ? " done" : "") + (i === S.index && !S.counted ? " current" : "");
+          dots.appendChild(d);
+        }
+        const names = { 1: "Fase 1", 2: "Fase 2", 3: "Fase 3", 4: "Fase Guru" };
+        $("progress-text").textContent = S.level === 4
+          ? `${names[4]} · ${S.done} soal selesai`
+          : `${names[S.level]} · soal ${Math.min(S.index + 1, 5)}/5 · selesai ${S.done}`;
+
+        // Kontrol
+        const hasInput = $("num").value !== "";
+        document.querySelectorAll("[data-op]").forEach((b) => (b.disabled = !hasInput));
+        $("undo").disabled = S.history.length === 0;
+
+        // Log
+        const logEl = $("log");
+        if (S.log.length === 0) {
+          logEl.innerHTML = '<p class="empty">Langkah akan tercatat di sini.</p>';
+        } else {
+          logEl.innerHTML = S.log.slice(0, 15).map((e, i) => `
+            <div class="step ${e.bad ? "bad" : ""}">
+              <small>Langkah ${S.log.length - i} · ${e.bad ? "timbangan miring" : "seimbang"}</small>
+              <div>${escapeHtml(e.text)}</div>
+              <code>${escapeHtml(e.eqBefore[0])} = ${escapeHtml(e.eqBefore[1])}</code><br/>
+              <code>→ ${escapeHtml(e.eqAfter[0])} = ${escapeHtml(e.eqAfter[1])}</code>
+            </div>`).join("");
+        }
+
+        // Kemenangan
+        if (isSolved()) {
+          if (!S.counted) {
+            S.counted = true;
+            S.done = S.level === 4 ? S.done + 1 : Math.min(S.done + 1, 5);
+          }
+          $("win").classList.add("show");
+          $("win-text").textContent = `Benar! x = ${fmt(S.rc)}${t.type !== "abstrak" && t.unit ? " " + t.unit : ""}`;
+          $("win-sub").textContent = `Langkah yang dicatat: ${S.log.length}.`;
+          const nextBtn = $("win-next");
+          if (S.level !== 4 && S.index >= 4) {
+            nextBtn.textContent = "Fase selesai. Ulangi fase";
+          } else {
+            nextBtn.textContent = "Soal berikutnya";
+          }
+        } else {
+          $("win").classList.remove("show");
+        }
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      // ---------- Navigasi soal ----------
+      function nextTask() {
+        if (S.level !== 4 && S.index >= 4) {
+          S.index = 0;
+          S.done = 0;
+        } else if (S.level !== 4) {
+          S.index += 1;
+        }
+        startTask(makeTask(S.level));
+      }
+
+      function setLevel(level) {
+        S.level = level;
+        S.index = 0;
+        S.done = 0;
+        document.querySelectorAll("[data-level]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(Number(b.dataset.level) === level));
+        });
+        if (level === 4) {
+          openTeacher();
+          return;
+        }
+        startTask(makeTask(level));
+      }
+
+      // ---------- Mode guru ----------
+      function openTeacher() {
+        const prev = S.teacherTask;
+        $("t-label").value = prev && prev.type === "guru" ? (prev.label === "x" ? "" : prev.label) : "";
+        $("t-unit").value = prev && prev.type === "guru" ? prev.unit : "";
+        $("t-lx").value = prev && prev.type === "guru" ? prev.lx : 1;
+        $("t-lc").value = prev && prev.type === "guru" ? prev.lc : 6;
+        $("t-rx").value = prev && prev.type === "guru" ? prev.rx : 0;
+        $("t-rc").value = prev && prev.type === "guru" ? prev.rc : 15;
+        $("t-story").value = prev && prev.type === "guru" ? prev.storyUser || "" : "";
+        $("teacher-error").textContent = "";
+        $("teacher").classList.add("show");
+      }
+
+      function closeTeacher() {
+        $("teacher").classList.remove("show");
+      }
+
+      function startTeacher() {
+        const lx = parseFloat($("t-lx").value);
+        const lc = parseFloat($("t-lc").value);
+        const rx = parseFloat($("t-rx").value);
+        const rc = parseFloat($("t-rc").value);
+        const err = $("teacher-error");
+        if ([lx, lc, rx, rc].some((n) => isNaN(n))) {
+          err.textContent = "Semua angka harus diisi.";
+          return;
+        }
+        if (near(lx, rx)) {
+          err.textContent = "Jumlah benda kiri dan kanan harus berbeda, supaya soal punya satu jawaban.";
+          return;
+        }
+        const label = $("t-label").value.trim() || "x";
+        const unit = $("t-unit").value.trim();
+        const sol = (rc - lc) / (lx - rx);
+        const abstrak = label === "x";
+        const storyUser = $("t-story").value.trim();
+        const eq = `${side(lx, lc, { type: abstrak ? "abstrak" : "konkret", label, unit })} = ${side(rx, rc, { type: abstrak ? "abstrak" : "konkret", label, unit })}`;
+        S.teacherTask = {
+          type: "guru",
+          emoji: abstrak ? "x" : "📦",
+          label, unit, sol, lx, lc, rx, rc,
+          storyUser,
+          story: storyUser || `Seimbangkan timbangan: ${eq}. Berapa nilai ${abstrak ? "x" : label}?`,
+        };
+        closeTeacher();
+        S.level = 4;
+        S.index = 0;
+        S.done = 0;
+        startTask(S.teacherTask);
+      }
+
+      // ---------- Event ----------
+      document.querySelectorAll("[data-level]").forEach((b) =>
+        b.addEventListener("click", () => setLevel(Number(b.dataset.level))));
+
+      document.querySelectorAll("[data-side]").forEach((b) =>
+        b.addEventListener("click", () => {
+          S.side = b.dataset.side;
+          setPressed("[data-side]", "side", S.side);
+        }));
+
+      document.querySelectorAll("[data-kind]").forEach((b) =>
+        b.addEventListener("click", () => {
+          S.kind = b.dataset.kind;
+          setPressed("[data-kind]", "kind", S.kind);
+        }));
+
+      document.querySelectorAll("[data-op]").forEach((b) =>
+        b.addEventListener("click", () => apply(b.dataset.op)));
+
+      $("num").addEventListener("input", render);
+      $("undo").addEventListener("click", undo);
+      $("reset").addEventListener("click", reset);
+      $("new-task").addEventListener("click", () => {
+        if (S.level === 4) { startTask(S.teacherTask); return; }
+        startTask(makeTask(S.level));
+      });
+      $("win-next").addEventListener("click", () => {
+        if (S.level === 4) { startTask(S.teacherTask); return; }
+        nextTask();
+      });
+      $("t-cancel").addEventListener("click", () => {
+        closeTeacher();
+        if (!S.teacherTask) setLevel(1);
+        else { S.level = 4; startTask(S.teacherTask); }
+      });
+      $("t-start").addEventListener("click", startTeacher);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && $("teacher").classList.contains("show")) $("t-cancel").click();
+      });
+
+      // Mulai
+      startTask(makeTask(1));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>Lab Ekuivalensi Prof. Math</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      .tilt-left {
+        transform: rotate(-20deg);
+      }
+      .tilt-right {
+        transform: rotate(20deg);
+      }
+      .tilt-shake {
+        animation: tilt-shake 0.6s ease-in-out infinite;
+      }
+      @keyframes tilt-shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-2px);
+        }
+        75% {
+          transform: translateX(2px);
+        }
+      }
+      .tilt-balance {
+        transform: rotate(0deg);
+      }
+      .mirror {
+        transform: scaleX(-1);
+      }
+      .log-entry {
+        animation: slide-in 0.3s ease-out;
+      }
+      @keyframes slide-in {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @media (max-width: 640px) {
+        .scale-container {
+          transform: scale(0.9);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-neutral-950 to-neutral-900 text-white font-sans p-4 md:p-6 select-none overflow-x-hidden"
+  >
+    <!-- Header -->
+    <div
+      class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-end mb-8 gap-4 px-4"
+    >
+      <div class="flex items-center gap-4">
+        <div
+          class="bg-amber-500 p-2.5 rounded-2xl shadow-xl text-black flex items-center justify-center w-12 h-12"
+        >
+          <i data-lucide="scale-3" class="w-7 h-7"></i>
+        </div>
+        <div>
+          <h1
+            class="text-xl md:text-2xl font-black tracking-tight uppercase leading-tight"
+          >
+            Lab Ekuivalensi
+          </h1>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <div
+              class="progress-dot h-1.5 w-6 rounded-full bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]"
+              data-step="1"
+            ></div>
+            <div
+              class="progress-dot h-1.5 w-6 rounded-full bg-neutral-800"
+              data-step="2"
+            ></div>
+            <div
+              class="progress-dot h-1.5 w-6 rounded-full bg-neutral-800"
+              data-step="3"
+            ></div>
+            <div
+              class="progress-dot h-1.5 w-6 rounded-full bg-neutral-800"
+              data-step="4"
+            ></div>
+            <div
+              class="progress-dot h-1.5 w-6 rounded-full bg-neutral-800"
+              data-step="5"
+            ></div>
+            <span
+              id="progress-text"
+              class="text-[10px] font-bold text-neutral-500 ml-2 uppercase tracking-widest"
+            >
+              Fase 1 - Soal 1/5
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="flex gap-1 bg-neutral-900/80 backdrop-blur-md p-1 rounded-2xl border border-neutral-700 shadow-xl"
+      >
+        <button
+          class="level-btn px-5 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all bg-amber-500 text-black shadow-lg hover:scale-105 active:scale-95"
+          data-level="1"
+        >
+          Fase 1
+        </button>
+        <button
+          class="level-btn px-5 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all text-neutral-400 hover:text-white hover:bg-neutral-800 active:scale-95"
+          data-level="2"
+        >
+          Fase 2
+        </button>
+        <button
+          class="level-btn px-5 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all text-neutral-400 hover:text-white hover:bg-neutral-800 active:scale-95"
+          data-level="3"
+        >
+          Fase 3
+        </button>
+        <button
+          class="level-btn px-5 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all text-neutral-400 hover:text-white hover:bg-neutral-800 active:scale-95"
+          data-level="4"
+        >
+          Fase Guru
+        </button>
+      </div>
+    </div>
+
+    <main
+      class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 gap-4 lg:gap-6 items-start"
+    >
+      <!-- Sidebar Kiri -->
+      <div class="md:col-span-4 lg:col-span-3 space-y-4">
+        <!-- Story Panel -->
+        <div
+          class="bg-neutral-900/80 backdrop-blur border border-neutral-700 rounded-3xl p-6 shadow-2xl"
+        >
+          <div
+            class="flex items-center gap-3 mb-6 pb-4 border-b border-neutral-800"
+          >
+            <div
+              class="bg-gradient-to-r from-amber-500 to-orange-500 p-2 rounded-2xl shadow-lg text-black"
+            >
+              <i data-lucide="book-open" class="w-6 h-6"></i>
+            </div>
+            <h3
+              class="text-lg font-black text-amber-400 uppercase tracking-wide"
+            >
+              Teka-teki Soal
+            </h3>
+          </div>
+          <div
+            id="story-panel"
+            class="text-center leading-relaxed text-sm md:text-base italic text-neutral-200 min-h-[120px] flex items-center justify-center"
+          >
+            Loading soal...
+          </div>
+          <button
+            id="new-task-btn"
+            class="mt-4 w-full bg-neutral-800 hover:bg-neutral-700 text-neutral-400 py-2 px-4 rounded-xl border border-neutral-700 font-bold uppercase text-xs tracking-wider transition-all flex items-center justify-center gap-2"
+          >
+            <i data-lucide="refresh-cw" class="w-4 h-4 animate-spin"></i> Soal
+            Baru
+          </button>
+        </div>
+
+        <!-- Formal Log -->
+        <div
+          class="bg-neutral-900/80 backdrop-blur border border-neutral-700 rounded-3xl p-6 shadow-2xl max-h-[400px] overflow-y-auto"
+        >
+          <div
+            class="flex items-center gap-3 mb-6 pb-4 border-b border-neutral-800"
+          >
+            <div
+              class="bg-gradient-to-r from-amber-400 to-yellow-400 p-2 rounded-2xl shadow-lg text-black"
+            >
+              <i data-lucide="zap" class="w-6 h-6"></i>
+            </div>
+            <h3
+              class="text-lg font-black text-amber-400 uppercase tracking-wide"
+            >
+              Log Matematika
+            </h3>
+          </div>
+          <div id="formal-log" class="space-y-3 text-left text-xs">
+            <p class="text-neutral-600 italic text-center py-8">
+              Langkah akan tercatat otomatis...
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timbangan Utama - Center -->
+      <div
+        class="col-span-1 md:col-span-8 lg:col-span-6 flex flex-col items-center justify-center mx-auto w-full"
+      >
+        <div
+          class="w-full max-w-4xl min-w-[min(90vw,600px)] bg-neutral-900/90 backdrop-blur-lg border-4 border-neutral-700 rounded-3xl p-8 shadow-2xl relative scale-container"
+        >
+          <!-- Equation Display -->
+          <div
+            class="absolute top-8 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-2xl px-8 py-4 rounded-3xl border-2 border-white/10 shadow-2xl text-center z-10 equation-display"
+          >
+            <div
+              class="flex items-center justify-center gap-6 font-mono font-bold text-xl md:text-2xl lg:text-3xl whitespace-nowrap"
+            >
+              <span
+                class="left-equation text-blue-400 min-w-[100px] text-center"
+              ></span>
+              <span
+                id="balance-symbol"
+                class="text-3xl md:text-4xl text-red-500 animate-pulse"
+                >≠</span
+              >
+              <span
+                class="right-equation text-amber-400 min-w-[100px] text-center"
+              ></span>
+            </div>
+          </div>
+
+          <!-- Scale Visual - Real Timbangan Layout -->
+          <div class="relative w-full h-80 mt-24 scale-container">
+            <!-- Animated Beam - UTAMA di atas semua (model timbangan asli) -->
+            <div
+              id="scale-beam"
+              class="absolute left-12 top-6 w-[calc(100%-3rem)] h-4 bg-gradient-to-r from-neutral-700 via-neutral-600 to-neutral-700 rounded-full shadow-2xl origin-center transition-all duration-1000 ease-out tilt-left pointer-events-none z-30 mx-auto"
+            ></div>
+
+            <!-- Left Hanger Line -->
+            <div
+              class="absolute left-[100px] top-[12px] w-[6px] h-[100px] bg-gray-400 z-25"
+            ></div>
+
+            <!-- Left Pan - Di ujung kiri beam -->
+            <div
+              class="absolute left-10 bottom-[130px] w-32 min-h-[120px] bg-neutral-900 border-t-4 border-blue-500 rounded-b-3xl shadow-2xl p-3 flex flex-col items-center justify-center gap-2 z-20"
+            >
+              <span class="text-2xl">🥥</span>
+
+              <span class="text-base opacity-60">⚖️⚖️</span>
+            </div>
+
+            <!-- Center Pivot/Tiang - Atas LURUS tajam, NO radius, menempel beam -->
+            <div
+              class="absolute left-1/2 -translate-x-1/2 top-5.5 w-12 h-60 bg-gradient-to-t from-slate-800 via-slate-400 to-slate-100 border-x-4 border-slate-500 shadow-2xl z-20"
+            >
+              <div
+                class="absolute bottom-1 left-1/2 -translate-x-1/2 w-20 h-12 bg-slate-700 rounded-b-xl shadow-2xl border-4 border-slate-600"
+              ></div>
+            </div>
+
+            <!-- Right Hanger Line -->
+            <div
+              class="absolute right-[100px] top-[12px] w-[6px] h-[100px] bg-gray-400 z-25"
+            ></div>
+
+            <!-- Right Pan - Di ujung kanan beam -->
+            <div
+              class="absolute right-[100px] top-[12px] w-[6px] h-[100px] bg-gray-400 z-25"
+            ></div>
+
+            <div
+              class="absolute right-[36px] top-[70px] w-32 min-h-[120px] bg-neutral-900 border-t-4 border-amber-500 rounded-b-3xl shadow-2xl p-3 flex flex-col items-center justify-center gap-2 z-20"
+            >
+              <div
+                id="right-emojis"
+                class="text-2xl flex flex-wrap gap-1 justify-center items-center max-w-full"
+              ></div>
+
+              <div
+                id="right-weights"
+                class="text-base opacity-80 flex flex-wrap gap-0.5 justify-center items-center w-full z-10"
+              >
+                ⚖️⚖️⚖️⚖️⚖️
+              </div>
+            </div>
+          </div>
+
+          <!-- Hint Panel -->
+          <div
+            id="prof-hint"
+            class="mt-12 px-6 py-4 bg-gradient-to-r from-amber-900/30 to-orange-900/30 border border-amber-500/30 rounded-3xl backdrop-blur text-center text-sm md:text-base font-medium text-neutral-200 shadow-xl min-h-[60px] flex items-center justify-center"
+          >
+            <i
+              data-lucide="zap"
+              class="w-5 h-5 text-amber-400 mr-2 animate-pulse"
+            ></i>
+            Masukkan angka dan operasi untuk menyamakan timbangan!
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Kanan - Controls -->
+      <div
+        id="right-sidebar"
+        class="md:col-span-12 lg:col-span-3 space-y-5 hidden lg:block"
+      >
+        <!-- Target Side -->
+        <div
+          class="bg-neutral-900/80 backdrop-blur border border-neutral-700 rounded-3xl p-4 shadow-xl"
+        >
+          <h4
+            class="text-xs font-black uppercase text-neutral-400 mb-3 tracking-wider flex items-center gap-2"
+          >
+            <i data-lucide="target" class="w-4 h-4"></i> Ruas Target
+          </h4>
+
+          <div
+            class="grid grid-cols-3 gap-2 bg-neutral-800/50 p-2 rounded-2xl border border-neutral-700"
+          >
+            <button
+              id="target-left"
+              class="target-btn py-2 rounded-lg font-bold text-xs bg-neutral-700 text-amber-400 border border-amber-400/40 hover:bg-amber-400 hover:text-black transition-all active:scale-95"
+              data-target="left"
+            >
+              Kiri
+            </button>
+
+            <button
+              id="target-both"
+              class="target-btn py-2 rounded-lg font-bold text-xs bg-amber-500 text-black active:scale-95"
+              data-target="both"
+            >
+              Kedua
+            </button>
+
+            <button
+              id="target-right"
+              class="target-btn py-2 rounded-lg font-bold text-xs bg-neutral-700 text-amber-400 border border-amber-400/40 hover:bg-amber-400 hover:text-black transition-all active:scale-95"
+              data-target="right"
+            >
+              Kanan
+            </button>
+          </div>
+        </div>
+
+        <!-- Operation Type -->
+        <div
+          class="bg-neutral-900/80 backdrop-blur border border-neutral-700 rounded-3xl p-4 shadow-xl"
+        >
+          <h4
+            class="text-xs font-black uppercase text-neutral-400 mb-3 tracking-wider flex items-center gap-2"
+          >
+            Objek Operasi
+          </h4>
+
+          <div
+            class="grid grid-cols-2 gap-2 bg-neutral-800/50 p-2 rounded-2xl border border-neutral-700"
+          >
+            <button
+              id="op-const"
+              class="op-btn py-2 rounded-lg text-xs font-bold bg-neutral-700 text-amber-400 border border-amber-400/40 hover:bg-amber-400 hover:text-black transition-all active:scale-[0.97]"
+              data-op="const"
+            >
+              Angka
+            </button>
+
+            <button
+              id="op-var"
+              class="op-btn py-2 rounded-lg text-xs font-bold bg-amber-500 text-black active:scale-[0.97]"
+              data-op="var"
+            >
+              <span id="op-var-label">Apel</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Input Nilai -->
+        <div
+          class="bg-neutral-900/80 backdrop-blur border border-neutral-700 rounded-3xl p-4 shadow-xl"
+        >
+          <h4
+            class="text-xs font-black uppercase text-neutral-400 mb-3 tracking-wider flex items-center gap-2"
+          >
+            Input Nilai
+          </h4>
+
+          <input
+            id="number-input"
+            type="number"
+            step="0.1"
+            placeholder="0"
+            class="w-full h-11 bg-neutral-800/50 border border-neutral-600 rounded-lg px-3 text-base font-mono text-center focus:border-amber-400 focus:outline-none focus:bg-neutral-700 transition-all shadow-inner text-amber-400 placeholder:text-neutral-500"
+          />
+        </div>
+
+        <!-- Operator Buttons -->
+        <div
+          class="bg-neutral-900/80 backdrop-blur border border-neutral-700 rounded-3xl p-4 shadow-xl grid grid-cols-2 gap-3"
+        >
+          <button
+            id="btn-plus"
+            class="op-btn h-12 rounded-xl bg-gradient-to-b from-emerald-600 to-emerald-700 text-white shadow-lg hover:from-emerald-500 transition-all active:scale-[0.97] flex items-center justify-center"
+            data-op="plus"
+          >
+            <i data-lucide="plus" class="w-6 h-6"></i>
+          </button>
+
+          <button
+            id="btn-minus"
+            class="op-btn h-12 rounded-xl bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg hover:from-red-500 transition-all active:scale-[0.97] flex items-center justify-center"
+            data-op="minus"
+          >
+            <i data-lucide="minus" class="w-6 h-6"></i>
+          </button>
+
+          <button
+            id="btn-multiply"
+            class="op-btn h-12 rounded-xl bg-gradient-to-b from-purple-600 to-purple-700 text-white shadow-lg hover:from-purple-500 transition-all active:scale-[0.97] flex items-center justify-center"
+            data-op="multiply"
+          >
+            <i data-lucide="x" class="w-6 h-6"></i>
+          </button>
+
+          <button
+            id="btn-divide"
+            class="op-btn h-12 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 text-white shadow-lg hover:from-blue-500 transition-all active:scale-[0.97] flex items-center justify-center"
+            data-op="divide"
+          >
+            <i data-lucide="divide" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+        <!-- Control Buttons -->
+        <div
+          class="bg-neutral-900/80 backdrop-blur border border-neutral-700 rounded-3xl p-4 shadow-xl"
+        >
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              id="btn-undo"
+              class="control-btn py-2 bg-neutral-800 hover:bg-neutral-700 text-neutral-300 font-bold rounded-lg border border-neutral-600 shadow-md transition-all flex items-center justify-center gap-1 text-xs uppercase disabled:opacity-30 disabled:cursor-not-allowed"
+              disabled
+            >
+              <i data-lucide="undo2" class="w-4 h-4"></i> Undo
+            </button>
+
+            <button
+              id="btn-reset"
+              class="control-btn py-2 bg-neutral-800 hover:bg-neutral-700 text-neutral-300 font-bold rounded-lg border border-neutral-600 shadow-md transition-all flex items-center justify-center gap-1 text-xs uppercase"
+            >
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // ================= GAME STATE & CORE FUNCTIONS =================
+      let game = {
+        level: 1,
+        taskIndex: 0,
+        gameState: "playing",
+        leftX: 1,
+        leftConst: 2,
+        rightX: 0,
+        rightConst: 5,
+        history: [],
+        targetSide: "both",
+        opType: "const",
+        inputValue: "",
+        currentTask: {},
+        formalLog: [],
+        profHint: "",
+        answerError: false,
+      };
+
+      // Icons init
+      lucide.createIcons();
+
+      // Singular Indonesian fix
+      function getItemName(count, label) {
+        return count === 1 ? `sebuah ${label}` : `${count} ${label}`;
+      }
+
+      // Generate random task
+      function generateRandomTask(level) {
+        const fruits = {
+          emojis: ["🍎", "🍊", "🍋", "🍉", "🍈", "🍍", "🥥", "🥝"],
+          labels: [
+            "apel",
+            "jeruk",
+            "lemon",
+            "semangka",
+            "melon",
+            "nanas",
+            "kelapa",
+            "kiwi",
+          ],
+        };
+        const idx = Math.floor(Math.random() * fruits.emojis.length);
+
+        let task = { level };
+
+        if (level === 1) {
+          task.sol = Math.floor(Math.random() * 9) + 1;
+          task.leftX = 1;
+          task.leftConst = Math.floor(Math.random() * 10) + 1;
+          task.rightX = 0;
+          task.rightConst = task.sol + task.leftConst;
+          task.itemEmoji = fruits.emojis[idx];
+          task.itemLabel = fruits.labels[idx];
+          task.unit = "kg";
+          task.story = `Pedagang menimbang ${getItemName(task.leftX, task.itemLabel)} + ${task.leftConst} kg = ${task.rightConst} kg. Berat 1 ${task.itemLabel}?`;
+          task.type = "konkret";
+        } else if (level === 2) {
+          task.sol = Math.floor(Math.random() * 6) + 2;
+          task.leftX = Math.floor(Math.random() * 3) + 2;
+          task.leftConst = Math.floor(Math.random() * 8) + 1;
+          task.rightX = 0;
+          task.rightConst = task.leftX * task.sol + task.leftConst;
+          task.itemEmoji = "📦";
+          task.itemLabel = "kotak";
+          task.unit = "bola";
+          task.story = `${getItemName(task.leftX, task.itemLabel)} + ${task.leftConst} bola = ${task.rightConst} bola.`;
+          task.type = "ikonik";
+        } else if (level === 3) {
+          task.sol = Math.floor(Math.random() * 5) + 2;
+          task.rightX = Math.floor(Math.random() * 2) + 1;
+          task.leftX = task.rightX + Math.floor(Math.random() * 2) + 1;
+          task.leftConst = Math.floor(Math.random() * 6) + 1;
+          task.rightConst =
+            task.sol * (task.leftX - task.rightX) + task.leftConst;
+          task.itemEmoji = "x";
+          task.itemLabel = "x";
+          task.unit = "";
+          task.story = `${task.leftX}x + ${task.leftConst} = ${task.rightX}x + ${task.rightConst}`;
+          task.type = "abstrak";
+        } else {
+          task = game.teacherTask;
+        }
+
+        return task;
+      }
+
+      // Format math expression
+      function formatMath(x, c, isConcrete = false, label = "x", unit = "") {
+        let resX = "";
+        if (x !== 0) {
+          const absX = Math.abs(x);
+          const xLabel =
+            absX === 1
+              ? label
+              : label === "x"
+                ? `${absX}${label}`
+                : `${absX} ${label}`;
+          resX = x > 0 ? xLabel : `-${xLabel}`;
+        }
+
+        let resC = "";
+        if (c !== 0) {
+          const absC = Math.abs(c);
+          resC = isConcrete ? `${absC}${unit ? ` ${unit}` : ""}` : `${absC}`;
+          if (c < 0 && !resX) resC = `-${resC}`;
+        }
+
+        if (!resX && !resC) return "0";
+        if (resX && !resC) return resX;
+        if (!resX && resC) return resC;
+
+        const sign = c > 0 ? " + " : " - ";
+        return `${resX}${sign}${Math.abs(c)}${isConcrete && c > 0 ? ` ${unit}` : ""}`;
+      }
+
+      // Init task
+      function initTask(task) {
+        game.leftX = task.leftX || task.lx || 0;
+        game.leftConst = task.leftConst || task.lc || 0;
+        game.rightX = task.rightX || task.rx || 0;
+        game.rightConst = task.rightConst || task.rc || 0;
+        game.formalLog = [];
+        game.history = [];
+        game.gameState = "playing";
+        game.targetSide = "both";
+        game.opType = "const";
+        game.inputValue = "";
+        updateDisplay();
+        updateFormalLog();
+        // Update progress display after init
+        const progressText = document.getElementById("progress-text");
+        progressText.textContent =
+          game.level === 4
+            ? "Fase Guru - Kustom"
+            : `Fase ${game.level} - Soal ${game.taskIndex + 1}/5`;
+      }
+
+      // Update balance & UI
+      function updateBalance() {
+        const lTotal = game.leftX * game.currentTask.sol + game.leftConst;
+        const rTotal = game.rightX * game.currentTask.sol + game.rightConst;
+        const balanced = lTotal === rTotal;
+
+        if (balanced) {
+          game.profHint = `✅ Bagus! Timbangan seimbang!`;
+          if (
+            game.gameState === "playing" &&
+            ((game.leftX === 1 && game.leftConst === 0 && game.rightX === 0) ||
+              (game.rightX === 1 && game.rightConst === 0 && game.leftX === 0))
+          ) {
+            game.gameState = "solved";
+          }
+        } else {
+          game.profHint = `⚖️ Timbangan miring! Lakukan operasi sama di kedua sisi`;
+        }
+
+        updateDisplay();
+      }
+
+      // Update visual display
+      function updateDisplay() {
+        // Equation
+        document.querySelector(".left-equation").textContent = formatMath(
+          game.leftX,
+          game.leftConst,
+          game.level === 1,
+          game.currentTask.itemLabel,
+          game.currentTask.unit,
+        );
+        document.querySelector(".right-equation").textContent = formatMath(
+          game.rightX,
+          game.rightConst,
+          game.level === 1,
+          game.currentTask.itemLabel,
+          game.currentTask.unit,
+        );
+
+        const balanceSymbol = document.getElementById("balance-symbol");
+        const beam = document.getElementById("scale-beam");
+
+        const lTotal = game.leftX * game.currentTask.sol + game.leftConst;
+        const rTotal = game.rightX * game.currentTask.sol + game.rightConst;
+        const balanced = lTotal === rTotal;
+
+        if (balanced) {
+          balanceSymbol.textContent = "=";
+          balanceSymbol.className =
+            "mx-4 text-3xl md:text-4xl text-green-400 animate-pulse";
+          beam.className =
+            "absolute left-1/2 w-[80%] h-3 bg-gradient-to-r from-neutral-700 via-neutral-600 to-neutral-700 rounded-full shadow-2xl origin-center -translate-x-1/2 transition-all duration-1000 ease-out tilt-balance";
+
+          // Check for solve condition and auto-advance
+          if (game.gameState === "solved") {
+            setTimeout(() => {
+              if (
+                confirm("Selamat! Soal selesai. Lanjut ke soal berikutnya?")
+              ) {
+                game.taskIndex = (game.taskIndex + 1) % 5;
+                game.currentTask = generateRandomTask(game.level);
+                initTask(game.currentTask);
+                if ("vibrate" in navigator) navigator.vibrate(200);
+              }
+            }, 1000);
+            game.gameState = "playing";
+          }
+        } else {
+          balanceSymbol.textContent = "≠";
+          balanceSymbol.className =
+            "mx-4 text-3xl md:text-4xl text-red-500 animate-pulse";
+          const tilt = rTotal > lTotal ? "tilt-right" : "tilt-left";
+          beam.className = `absolute left-1/2 w-[80%] h-3 bg-gradient-to-r from-neutral-700 via-neutral-600 to-neutral-700 rounded-full shadow-2xl origin-center -translate-x-1/2 transition-all duration-1000 ease-out ${tilt} tilt-shake`;
+        }
+
+        // Hint
+        document.getElementById("prof-hint").innerHTML =
+          `<i data-lucide="zap" class="w-5 h-5 text-amber-400 inline mr-2 animate-pulse"></i>${game.profHint}`;
+
+        // Progress
+        const progressDots = document.querySelectorAll(".progress-dot");
+        const progressText = document.getElementById("progress-text");
+        progressDots.forEach((dot, index) => {
+          if (index < game.taskIndex + 1) {
+            dot.style.backgroundColor = "#fbbf24";
+            dot.style.boxShadow = "0 0 8px #f59e0b";
+          } else {
+            dot.style.backgroundColor = "#374151";
+            dot.style.boxShadow = "none";
+          }
+        });
+        progressText.textContent =
+          game.level === 4
+            ? "Fase Guru - Kustom"
+            : `Fase ${game.level} - Soal ${game.taskIndex + 1}/5`;
+
+        // Story
+        document.getElementById("story-panel").textContent =
+          game.currentTask.story;
+
+        // Emojis/Weights
+        updateScaleVisual();
+        updateFormalLog();
+
+        lucide.createIcons();
+      }
+
+      function updateFormalLog() {
+        const logContainer = document.getElementById("formal-log");
+        if (game.formalLog.length === 0) {
+          logContainer.innerHTML =
+            '<p class="text-neutral-600 italic text-center py-8">Langkah akan tercatat otomatis...</p>';
+          return;
+        }
+
+        logContainer.innerHTML = game.formalLog
+          .slice(0, 10)
+          .map(
+            (entry, index) => `
+          <div class="log-entry bg-neutral-800/50 p-3 rounded-xl border-l-4 border-amber-400 mb-2">
+            <div class="flex items-center gap-2 mb-1 text-xs text-amber-300 font-mono">
+              <span>Langkah ${game.formalLog.length - index}</span>
+              <span class="px-2 py-0.5 bg-amber-500/20 rounded text-amber-400 text-[10px] font-bold">${entry.opType.toUpperCase()} ${entry.op} ${entry.val}</span>
+              <span class="text-neutral-500">${entry.targetSide}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 text-sm font-mono">
+              <div><span class="text-blue-400">Kiri:</span> ${entry.beforeL} → <span class="text-green-400">${entry.afterL}</span></div>
+              <div><span class="text-amber-400">Kanan:</span> ${entry.beforeR} → <span class="text-green-400">${entry.afterR}</span></div>
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      // Update scale emojis/weights
+      function updateScaleVisual() {
+        const leftEmojis = document.getElementById("left-emojis");
+        const rightEmojis = document.getElementById("right-emojis");
+        const leftWeights = document.getElementById("left-weights");
+        const rightWeights = document.getElementById("right-weights");
+
+        leftEmojis.innerHTML = " "
+          .repeat(Math.max(0, Math.floor(Math.abs(game.leftX))))
+          .split("")
+          .map(
+            (_, i) =>
+              `<span class="text-2xl animate-bounce" style="animation-delay: ${i * 100}ms">${game.currentTask.itemEmoji}</span>`,
+          )
+          .join("");
+        rightEmojis.innerHTML = " "
+          .repeat(Math.max(0, Math.floor(Math.abs(game.rightX))))
+          .split("")
+          .map(
+            (_, i) =>
+              `<span class="text-2xl animate-bounce" style="animation-delay: ${i * 100}ms">${game.currentTask.itemEmoji}</span>`,
+          )
+          .join("");
+
+        const weightEmoji = game.level === 1 ? "⚖️" : "🟡";
+        leftWeights.innerHTML = weightEmoji.repeat(
+          Math.max(0, Math.floor(Math.abs(game.leftConst))),
+        );
+        rightWeights.innerHTML = weightEmoji.repeat(
+          Math.max(0, Math.floor(Math.abs(game.rightConst))),
+        );
+      }
+
+      // Operation handler
+      function handleOperation(op) {
+        const val = parseFloat(game.inputValue) || 0;
+        const effectiveVal =
+          game.opType === "var" && (op === "plus" || op === "minus")
+            ? val || 1
+            : val;
+
+        if (isNaN(effectiveVal) || (op === "divide" && effectiveVal === 0)) {
+          // Vibration feedback for mobile
+          if ("vibrate" in navigator) navigator.vibrate(100);
+          return;
+        }
+
+        // Save history
+        game.history.unshift({
+          leftX: game.leftX,
+          leftConst: game.leftConst,
+          rightX: game.rightX,
+          rightConst: game.rightConst,
+          formalLog: [...game.formalLog],
+        });
+
+        const applyLeft =
+          game.targetSide === "both" || game.targetSide === "left";
+        const applyRight =
+          game.targetSide === "both" || game.targetSide === "right";
+
+        let newLeftX = game.leftX,
+          newLeftC = game.leftConst;
+        let newRightX = game.rightX,
+          newRightC = game.rightConst;
+
+        const applyOp = (x, c) => {
+          let nx = x,
+            nc = c;
+          if (game.opType === "const") {
+            if (op === "plus") nc += effectiveVal;
+            if (op === "minus") nc -= effectiveVal;
+            if (op === "multiply") {
+              nx *= effectiveVal;
+              nc *= effectiveVal;
+            }
+            if (op === "divide") {
+              nx /= effectiveVal;
+              nc /= effectiveVal;
+            }
+          } else {
+            if (op === "plus") nx += effectiveVal;
+            if (op === "minus") nx -= effectiveVal;
+            if (op === "multiply") nx *= effectiveVal;
+            if (op === "divide") nx /= effectiveVal;
+          }
+          return [nx, nc];
+        };
+
+        if (applyLeft) [newLeftX, newLeftC] = applyOp(newLeftX, newLeftC);
+        if (applyRight) [newRightX, newRightC] = applyOp(newRightX, newRightC);
+
+        game.leftX = newLeftX;
+        game.leftConst = newLeftC;
+        game.rightX = newRightX;
+        game.rightConst = newRightC;
+        game.inputValue = "";
+
+        // Add to log
+        const beforeL = formatMath(
+          game.leftX,
+          game.leftConst,
+          game.level === 1,
+          game.currentTask.itemLabel,
+          game.currentTask.unit,
+        );
+        const beforeR = formatMath(
+          game.rightX,
+          game.rightConst,
+          game.level === 1,
+          game.currentTask.itemLabel,
+          game.currentTask.unit,
+        );
+        game.formalLog.unshift({
+          beforeL,
+          beforeR,
+          afterL: formatMath(
+            newLeftX,
+            newLeftC,
+            game.level === 1,
+            game.currentTask.itemLabel,
+            game.currentTask.unit,
+          ),
+          afterR: formatMath(
+            newRightX,
+            newRightC,
+            game.level === 1,
+            game.currentTask.itemLabel,
+            game.currentTask.unit,
+          ),
+          op: op,
+          val: effectiveVal,
+          targetSide: game.targetSide,
+          opType: game.opType,
+        });
+
+        updateBalance();
+        if (game.formalLog.length > 20)
+          game.formalLog = game.formalLog.slice(0, 20);
+      }
+
+      // Event listeners
+      document.addEventListener("DOMContentLoaded", () => {
+        // Initial task
+        game.currentTask = generateRandomTask(game.level);
+        initTask(game.currentTask);
+
+        // Set default active states for sidebar
+        const defaultTargetBtn = document.getElementById("target-both");
+        const defaultOpBtn = document.getElementById("op-const");
+        defaultTargetBtn.classList.add("bg-amber-500", "text-black");
+        defaultTargetBtn.classList.remove(
+          "bg-neutral-700",
+          "text-amber-400",
+          "border",
+          "border-amber-400/40",
+        );
+        defaultOpBtn.classList.add("bg-amber-500", "text-black");
+        defaultOpBtn.classList.remove(
+          "bg-neutral-700",
+          "text-amber-400",
+          "border",
+          "border-amber-400/40",
+        );
+
+        // Level buttons
+        document.querySelectorAll(".level-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const level = parseInt(e.target.dataset.level);
+            game.level = level;
+            game.taskIndex = 0;
+            game.currentTask = generateRandomTask(level);
+            initTask(game.currentTask);
+
+            // Update buttons
+            document
+              .querySelectorAll(".level-btn")
+              .forEach((b) =>
+                b.classList.remove("bg-amber-500", "text-black", "shadow-lg"),
+              );
+            e.target.classList.add("bg-amber-500", "text-black", "shadow-lg");
+
+            if ("vibrate" in navigator) navigator.vibrate(50);
+          });
+        });
+
+        // Target buttons
+        document.querySelectorAll(".target-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            game.targetSide = e.target.dataset.target;
+            document.querySelectorAll(".target-btn").forEach((b) => {
+              b.classList.remove("bg-amber-500", "text-black");
+              b.classList.add(
+                "bg-neutral-700",
+                "text-amber-400",
+                "border-2",
+                "border-amber-400/50",
+              );
+            });
+            e.target.classList.add("bg-amber-500", "text-black");
+            e.target.classList.remove(
+              "bg-neutral-700",
+              "text-amber-400",
+              "border-2",
+              "border-amber-400/50",
+            );
+          });
+        });
+
+        // Op type
+        document.querySelectorAll(".op-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            game.opType = e.target.dataset.op;
+            document
+              .querySelectorAll(".op-btn")
+              .forEach((b) => b.classList.remove("bg-amber-500", "text-black"));
+            e.target.classList.add("bg-amber-500", "text-black");
+            document.getElementById("op-var-label").textContent =
+              game.currentTask.itemLabel;
+          });
+        });
+
+        // Number input
+        document
+          .getElementById("number-input")
+          .addEventListener("input", (e) => {
+            game.inputValue = e.target.value;
+            updateOpButtons();
+          })
+          .addEventListener("keydown", (e) => {
+            if (
+              e.key === "Enter" &&
+              game.inputValue !== "" &&
+              !isNaN(parseFloat(game.inputValue))
+            ) {
+              handleOperation("plus");
+              game.inputValue = "";
+              e.target.value = "";
+              e.target.blur();
+              if ("vibrate" in navigator) navigator.vibrate(50);
+            }
+          });
+
+        // Operation buttons
+        document.querySelectorAll("[data-op]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            handleOperation(e.target.dataset.op);
+            updateOpButtons();
+            if ("vibrate" in navigator) navigator.vibrate([50, 50]);
+          });
+        });
+
+        // Undo
+        document.getElementById("btn-undo").addEventListener("click", () => {
+          if (game.history.length > 0) {
+            const prev = game.history.shift();
+            game.leftX = prev.leftX;
+            game.leftConst = prev.leftConst;
+            game.rightX = prev.rightX;
+            game.rightConst = prev.rightConst;
+            game.formalLog = prev.formalLog;
+            updateDisplay();
+            updateOpButtons();
+          }
+        });
+
+        // Reset
+        document.getElementById("btn-reset").addEventListener("click", () => {
+          initTask(game.currentTask);
+          game.inputValue = "";
+          document.getElementById("number-input").value = "";
+          updateOpButtons();
+        });
+
+        // New task
+        document
+          .getElementById("new-task-btn")
+          .addEventListener("click", () => {
+            game.taskIndex = (game.taskIndex + 1) % 5;
+            game.currentTask = generateRandomTask(game.level);
+            initTask(game.currentTask);
+          });
+
+        updateOpButtons();
+        // Ensure default buttons stay visually active even after reset
+        const targetBtns = document.querySelectorAll(".target-btn");
+        const opBtns = document.querySelectorAll(".op-btn[data-op]");
+        targetBtns.forEach((btn) => {
+          if (btn.dataset.target === game.targetSide) {
+            btn.classList.add("bg-amber-500", "text-black");
+            btn.classList.remove(
+              "bg-neutral-700",
+              "text-amber-400",
+              "border",
+              "border-amber-400/40",
+            );
+          } else {
+            btn.classList.remove("bg-amber-500", "text-black");
+            btn.classList.add(
+              "bg-neutral-700",
+              "text-amber-400",
+              "border",
+              "border-amber-400/40",
+            );
+          }
+        });
+        opBtns.forEach((btn) => {
+          if (btn.dataset.op === game.opType) {
+            btn.classList.add("bg-amber-500", "text-black");
+            btn.classList.remove(
+              "bg-neutral-700",
+              "text-amber-400",
+              "border",
+              "border-amber-400/40",
+            );
+          } else {
+            btn.classList.remove("bg-amber-500", "text-black");
+            btn.classList.add(
+              "bg-neutral-700",
+              "text-amber-400",
+              "border",
+              "border-amber-400/40",
+            );
+          }
+        });
+      });
+
+      function updateOpButtons() {
+        const hasInput =
+          game.inputValue !== "" && !isNaN(parseFloat(game.inputValue));
+        document
+          .querySelectorAll(
+            '[data-op="plus"], [data-op="minus"], [data-op="multiply"], [data-op="divide"]',
+          )
+          .forEach((btn) => {
+            btn.disabled = !hasInput;
+            btn.style.opacity = hasInput ? "1" : "0.5";
+          });
+      }
+    </script>
+  </body>
+</html>
